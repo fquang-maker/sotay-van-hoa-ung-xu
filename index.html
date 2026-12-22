@@ -58,10 +58,10 @@ header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
 <button class="icon" onclick="toggleFull()" title="Toàn màn hình">⛶</button>
 </div></div>
 <script>
-const N=14, RATIO=1040/1300;
+const N=14, RATIO=0.737;
 let cur=0, animating=false, zoomed=false, panX=0, panY=0;
 const book=document.getElementById('book'), stage=document.getElementById('stage');
-const src=i=>'img/p-'+String(i+1).padStart(2,'0')+'.jpg?v=2';
+const src=i=>'img/p-'+String(i+1).padStart(2,'0')+'.jpg?v=3';
 function isMobile(){return innerWidth<=700}
 function spreadOf(i){
   if(isMobile()) return [i];
