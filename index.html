@@ -2,185 +2,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2D6B">
 <title>Sổ tay Văn hóa ứng xử — Trường Đại học Kinh tế, Đại học Huế</title>
-<meta name="description" content="Sổ tay Văn hóa ứng xử dành cho người học — Trường Đại học Kinh tế, Đại học Huế. Lật trang như sách thật.">
+<meta name="description" content="Sổ tay Văn hóa ứng xử dành cho người học — Trường Đại học Kinh tế, Đại học Huế.">
 <style>
-*{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(120% 120% at 50% 0%,#1d3f8f 0%,#0B2D6B 55%,#071d47 100%);color:#fff;overflow:hidden}
-header{text-align:center;padding:10px 12px 4px}
-header h1{font-size:17px;margin:0;font-weight:700}
-header p{margin:2px 0 0;font-size:12.5px;opacity:.85}
-#stage{height:calc(100dvh - 168px);display:flex;align-items:center;justify-content:center;perspective:2200px;padding:6px}
-#book{position:relative;display:flex;filter:drop-shadow(0 18px 34px rgba(0,0,0,.5));touch-action:pan-y;cursor:grab}
-#book:active{cursor:grabbing}
-.page{position:relative;background:#fff;overflow:hidden}
-.page img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
-.page.left{border-radius:10px 3px 3px 10px}
-.page.right{border-radius:3px 10px 10px 3px}
-.page.left::after,.page.right::after{content:'';position:absolute;top:0;bottom:0;width:34px;pointer-events:none}
-.page.left::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.20))}
-.page.right::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.20))}
-.page.single{border-radius:8px}
-.page.single::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.14))}
-#flip{position:absolute;top:0;bottom:0;z-index:5;transform-style:preserve-3d;pointer-events:none;display:none}
-#flip .face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;overflow:hidden}
-#flip .face img{width:100%;height:100%;object-fit:cover;display:block}
-#flip .back{transform:rotateY(180deg)}
-#flip .shade{position:absolute;inset:0;pointer-events:none}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(120% 120% at 50% 0%,#1d3f8f 0%,#0B2D6B 55%,#071d47 100%);color:#fff;overflow:hidden}
+#stage{height:calc(100dvh - 92px);display:flex;align-items:center;justify-content:center;padding:8px}
+#page{background:#fffdf4;color:#1c2b4a;width:min(680px,100%);height:100%;border-radius:12px;overflow-y:auto;padding:22px 22px 30px;font-size:18.5px;line-height:1.55;box-shadow:0 18px 34px rgba(0,0,0,.5);-webkit-overflow-scrolling:touch}
+#page h1{font-size:27px;line-height:1.25;text-align:center;color:#0B2D6B;margin:6px 0 8px}
+#page h3{font-size:20px;color:#c0392b;margin:20px 0 6px}
+#page p{margin:8px 0}
+#page ul{margin:8px 0;padding-left:22px}
+#page li{margin:6px 0}
+#page table{border-collapse:collapse;width:100%;margin:12px 0;font-size:17px}
+#page th,#page td{border:1px solid #b9c6e4;padding:8px 10px;text-align:left;vertical-align:top}
+#page th{background:#e8eefc;color:#0B2D6B}
+#page .box{background:#fdf3d7;border:1px solid #e8cf8a;border-radius:10px;padding:10px 14px;margin:12px 0}
+#page .foot{margin-top:22px;padding-top:10px;border-top:1px solid #d8deee;font-size:14px;color:#5a6a8a;text-align:center}
 .nav{position:fixed;left:0;right:0;bottom:0;padding:6px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(7,29,71,.88);backdrop-filter:blur(8px);z-index:50}
 .nav .row{display:flex;align-items:center;justify-content:center;gap:8px;max-width:640px;margin:0 auto}
-.nav button{padding:12px 16px;font-size:15px;font-weight:600;border:0;border-radius:10px;background:#243e93;color:#fff;cursor:pointer;min-height:48px}
+.nav button{padding:10px 16px;font-size:15px;font-weight:600;border:0;border-radius:10px;background:#243e93;color:#fff;cursor:pointer;min-height:44px}
 .nav button:disabled{opacity:.35}
-.nav button.icon{flex:0 0 48px;padding:12px 0}
-#pg{font-size:13.5px;min-width:86px;text-align:center;opacity:.95}
-#slider{width:min(640px,100%);display:block;margin:0 auto 4px;height:28px}
-#thumbs{display:none;position:fixed;left:0;right:0;bottom:118px;background:rgba(7,29,71,.95);padding:10px;overflow-x:auto;white-space:nowrap;z-index:60;text-align:center}
-#thumbs img{height:104px;margin:0 4px;border-radius:5px;cursor:pointer;vertical-align:top}
-#thumbs img.cur{outline:3px solid #F2B705}
-@media(max-width:700px){
- header{padding:8px 10px 2px}header h1{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- header p{display:none}
- #stage{height:calc(100dvh - 148px);padding:2px}
- .nav button{flex:1;padding:12px 4px;white-space:nowrap}
- .nav .lbl{display:none}
- #pg{min-width:78px}
-}
+#pg{font-size:14px;min-width:86px;text-align:center}
+#slider{width:min(640px,100%);display:block;margin:0 auto 2px;height:22px}
+@media(max-width:700px){#page{font-size:18px;padding:18px 16px 26px}#page h1{font-size:24px}.nav button{flex:1}}
 </style></head><body>
-<header><h1>Sổ tay Văn hóa ứng xử — dành cho người học</h1><p>Trường Đại học Kinh tế, Đại học Huế · Vuốt hoặc chạm mép trang để lật</p></header>
-<div id="stage"><div id="book"></div></div>
-<div id="thumbs"></div>
+<div id="stage"><div id="page"></div></div>
 <div class="nav">
 <input id="slider" type="range" min="1" max="14" value="1" aria-label="Chọn trang">
 <div class="row">
-<button id="prev" onclick="move(-1)">◀<span class="lbl"> Trước</span></button>
+<button id="prev" onclick="move(-1)">◀ Trước</button>
 <span id="pg"></span>
-<button id="next" onclick="move(1)"><span class="lbl">Sau </span>▶</button>
-<button class="icon" onclick="toggleZoom()" title="Phóng to/thu nhỏ">🔍</button>
-<button class="icon" onclick="toggleThumbs()" title="Xem các trang">▦</button>
-<button class="icon" onclick="toggleFull()" title="Toàn màn hình">⛶</button>
+<button id="next" onclick="move(1)">Sau ▶</button>
 </div></div>
 <script>
-const N=14, RATIO=0.737;
-let cur=0, animating=false, zoomed=false, panX=0, panY=0;
-const book=document.getElementById('book'), stage=document.getElementById('stage');
-const src=i=>'img/p-'+String(i+1).padStart(2,'0')+'.jpg?v=3';
-function isMobile(){return innerWidth<=700}
-function spreadOf(i){
-  if(isMobile()) return [i];
-  if(i===0) return [0];
-  const a=i%2===1?i:i-1; return a+1<N?[a,a+1]:[a];
-}
-function layout(){
-  const sp=spreadOf(cur), availW=stage.clientWidth-12, availH=stage.clientHeight-12;
-  let h=availH, w=h*RATIO*sp.length;
-  if(w>availW){w=availW;h=w/(RATIO*sp.length)}
-  book.style.width=w+'px';book.style.height=h+'px';
-  return {sp,w,h};
-}
+const PAGES=["<h1>VĂN HÓA ỨNG XỬ</h1>\n<h1>SỔ TAY DÀNH CHO NGƯỜI HỌC</h1>\n<p>Trường Đại học Kinh tế, Đại học Huế</p>\n<p>5 “xin” · 5 “tốt” · 5 “không” · Tôn trọng</p>\n<p><strong>TOÀN DIỆN – GẮN KẾT – KHAI PHÓNG</strong></p>\n<p>Phần 1: Quy định chung (1–9) · Phần 2: Người học (10–13)</p>\n<ul><li>Phạm vi và mục đích</li><li>5 “xin”: chào, phép</li><li>5 “xin”: giúp đỡ, lỗi, cảm ơn</li><li>Giao tiếp và đón đối tác</li><li>Môi trường, tài sản công</li><li>Trang phục</li><li>Báo chí và mạng xã hội</li><li>Hoạt động xã hội</li><li>Điện thoại và email</li><li>Sinh viên HUE 5 “tốt”</li><li>Với thầy cô, giảng đường</li><li>Với bạn bè, xã hội</li><li>Nguyên tắc 5 “không”</li></ul>\n<p>Áp dụng từ 22/4/2026</p>", "<h1>Phạm vi và mục đích</h1>\n<p>Phần 1: Quy định chung · Điều 1, 2, 3</p>\n<ul><li><strong>Văn hóa ứng xử là gì?</strong> Là cách thể hiện qua thái độ, hành vi, lời nói với bản thân, người khác, Nhà trường và cộng đồng.</li><li><strong>Thế nào là phù hợp?</strong> Phù hợp với đạo đức, văn hóa và pháp luật.</li></ul>\n<h3>Ai phải thực hiện?</h3>\n<ul><li><strong>Viên chức, người lao động:</strong> Đang làm việc tại Trường</li><li><strong>Người học:</strong> Đang học tập tại Trường</li><li><strong>Đối tác:</strong> Cá nhân, tổ chức, doanh nghiệp đến làm việc</li></ul>\n<table><tr><th>Mục đích</th><th>Nội dung</th></tr><tr><td>Môi trường tốt</td><td>Học tập, giảng dạy, làm việc khoa học, kỷ cương, thân thiện, tôn trọng, đoàn kết, hợp tác.</td></tr><tr><td>Thương hiệu Trường</td><td>Văn minh, hiện đại, có bản sắc riêng. Nâng cao uy tín, lan tỏa chuẩn mực ứng xử ra xã hội.</td></tr><tr><td>Căn cứ đánh giá</td><td>Là một trong những căn cứ để giám sát, tham chiếu khi đánh giá, khen thưởng, kỷ luật.</td></tr></table>\n<h3>Trách nhiệm chấp hành</h3>\n<p>Mọi người chấp hành nghiêm chủ trương, đường lối của Đảng, chính sách, pháp luật của Nhà nước và quy chế, quy định của Ngành, Đại học Huế, của Trường.</p>\n<div class=\"box\"><strong>Triết lý giáo dục</strong><br>Toàn diện – Gắn kết – Khai phóng.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Quy định có hiệu lực từ ngày ký: 22/4/2026.</div>\n<div class=\"box\"><strong>Lưu ý</strong><br>Kết quả thực hiện được dùng khi xét khen thưởng, kỷ luật.</div>", "<h1>5 “xin”: chào và phép</h1>\n<p>Phần 1: Quy định chung · Điều 4, khoản 1 và 2</p>\n<ul><li><strong>Áp dụng cho ai?</strong> Toàn thể viên chức, người lao động và người học của Trường.</li><li><strong>Mức độ thực hiện</strong> Là trách nhiệm, phải thực hiện nghiêm túc.</li></ul>\n<h3>Nguyên tắc 5 “xin”</h3>\n<p>Xin chào → Xin phép → Xin giúp đỡ → Xin lỗi → Xin cảm ơn</p>\n<h3>Xin chào</h3>\n<ul><li>Chủ động chào khi gặp cán bộ, giảng viên, người học, đồng nghiệp và đối tác.</li><li>Thái độ tôn trọng, thân thiện, lịch sự, đúng mực.</li><li>Chọn cách chào hợp hoàn cảnh: trực tiếp, email, điện thoại hoặc phương tiện khác.</li></ul>\n<h3>Xin phép</h3>\n<ul><li>Xin phép trước khi vào phòng làm việc, lớp học, khi phát biểu hoặc tham gia hoạt động liên quan.</li><li>Tôn trọng quyền riêng tư. Không tự ý dùng tài sản, thiết bị, tài liệu khi chưa được phép.</li><li>Khi học tập, nghiên cứu: xin phép và trích dẫn nguồn theo quy định.</li></ul>\n<div class=\"box\"><strong>Nên làm</strong><br>Chào trước, đừng đợi người khác chào mình.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Tuân thủ đầy đủ quy định về liêm chính học thuật.</div>\n<div class=\"box\"><strong>Nghiêm cấm</strong><br>Hành vi sao chép, đạo văn.</div>", "<h1>5 “xin”: giúp đỡ, lỗi, cảm ơn</h1>\n<p>Phần 1: Quy định chung · Điều 4, khoản 3, 4 và 5</p>\n<ul><li><strong>Khi gặp khó khăn</strong> Chủ động chia sẻ và đề nghị được hỗ trợ trong học tập, công việc, cuộc sống.</li><li><strong>Khi người khác cần</strong> Hợp tác, hỗ trợ và sẵn sàng giúp đỡ lẫn nhau.</li></ul>\n<table><tr><th>Nguyên tắc</th><th>Thực hiện thế nào?</th></tr><tr><td>Xin giúp đỡ</td><td>Tôn trọng người được nhờ. Không lợi dụng, ép buộc hay gây áp lực.</td></tr><tr><td>Xin lỗi</td><td>Chủ động xin lỗi khi hành vi, lời nói gây ảnh hưởng đến người khác. Nhận lỗi chân thành, không né tránh trách nhiệm.</td></tr><tr><td>Xin cảm ơn</td><td>Thể hiện sự biết ơn bằng lời nói hoặc hành động phù hợp khi được giúp đỡ, hướng dẫn, hỗ trợ.</td></tr></table>\n<h3>Cũng cần xin lỗi khi</h3>\n<ul><li>Cần ngắt lời hoặc chen ngang.</li><li>Làm gián đoạn việc trao đổi, làm việc, học tập của người khác.</li></ul>\n<h3>Cảm ơn sao cho đúng?</h3>\n<p>Đúng lúc, đúng mực, chân thành và tôn trọng. Ghi nhận công sức, đóng góp của từng cá nhân, tổ chức trong và ngoài Trường.</p>\n<div class=\"box\"><strong>Nên làm</strong><br>Gặp khó thì chủ động nói ra để được hỗ trợ.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Lời xin lỗi và cảm ơn đều cần sự chân thành.</div>\n<div class=\"box\"><strong>Tránh</strong><br>Đổ lỗi cho hoàn cảnh hoặc cho người khác.</div>", "<h1>Giao tiếp và đón đối tác</h1>\n<p>Phần 1: Quy định chung · Điều 5 và Điều 11</p>\n<ul><li><strong>Nói rõ ràng, chuẩn mực</strong> Không dùng từ ngữ thiếu văn hóa. Lời nói, cử chỉ không làm ảnh hưởng quyền lợi, uy tín của người khác.</li><li><strong>Xưng hô đúng</strong> Theo vị trí, vai trò và chuẩn mực văn hóa.</li></ul>\n<h3>Không phân biệt đối xử về</h3>\n<ul><li>Giới tính</li><li>Vùng miền</li><li>Dân tộc</li><li>Tôn giáo</li><li>Hoàn cảnh kinh tế</li><li>Đặc điểm cá nhân khác</li></ul>\n<table><tr><th>Khi có đối tác đến</th><th>Ai làm gì?</th></tr><tr><td>Người học</td><td>Hòa nhã, cởi mở, thân thiện, lịch thiệp. Chủ động, nhiệt tình giúp đỡ, hướng dẫn tùy hoàn cảnh cụ thể.</td></tr><tr><td>Bảo vệ</td><td>Tiếp đón, ghi nhận thông tin, hướng dẫn để xe, liên hệ đơn vị liên quan và chỉ dẫn đến đúng nơi làm việc.</td></tr><tr><td>Viên chức, người lao động</td><td>Lịch thiệp. Hướng dẫn, giải thích trong giới hạn cho phép và hiểu biết của mình.</td></tr></table>\n<div class=\"box\"><strong>Nên làm</strong><br>Thấy khách cần giúp thì chủ động hướng dẫn.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Đối tác là cá nhân, tổ chức, doanh nghiệp có quan hệ công tác với Trường.</div>\n<div class=\"box\"><strong>Không được</strong><br>Phân biệt đối xử dưới bất kỳ hình thức nào.</div>", "<h1>Môi trường và tài sản công</h1>\n<p>Phần 1: Quy định chung · Điều 6</p>\n<ul><li><strong>Giữ gìn khuôn viên</strong> Bảo vệ môi trường, cảnh quan, cây xanh và không gian học tập.</li><li><strong>Dùng tài sản công</strong> Đúng mục đích, tiết kiệm, hiệu quả, đúng quy định của Nhà nước và của Trường.</li></ul>\n<table><tr><th>Nội dung</th><th>Yêu cầu</th></tr><tr><td>Môi trường</td><td>Không làm hư hại hoặc ảnh hưởng tiêu cực đến môi trường trong khuôn viên Trường.</td></tr><tr><td>An toàn</td><td>Thực hiện quy định phòng, chống cháy nổ. Bảo đảm an toàn nơi học tập và làm việc.</td></tr><tr><td>Tường, bàn ghế, thiết bị</td><td>Không viết, vẽ, dán tài liệu, quảng cáo trái phép.</td></tr><tr><td>Để xe</td><td>Đúng nơi quy định theo từng khu vực.</td></tr></table>\n<h3>Ba khu vực để xe</h3>\n<ul><li><strong>Nhà xe sinh viên:</strong> Dành cho sinh viên</li><li><strong>Nhà xe cán bộ:</strong> Dành cho cán bộ</li><li><strong>Khu đối tác:</strong> Dành cho đối tác đến công tác</li></ul>\n<div class=\"box\"><strong>Khuyến khích</strong><br>Tham gia hoạt động bảo vệ môi trường, phát triển bền vững.</div>\n<div class=\"box\"><strong>Mục tiêu</strong><br>Môi trường giáo dục xanh – sạch – đẹp, an toàn, văn minh.</div>\n<div class=\"box\"><strong>Không được</strong><br>Viết, vẽ, dán quảng cáo trái phép lên công trình của Trường.</div>", "<h1>Văn hóa trang phục</h1>\n<p>Phần 1: Quy định chung · Điều 7</p>\n<ul><li><strong>Lịch sự, không phản cảm</strong> Phù hợp với môi trường giáo dục và thuần phong mỹ tục.</li><li><strong>Tôn trọng</strong> Thể hiện sự chuyên nghiệp, văn minh, tôn trọng bản thân và người xung quanh.</li></ul>\n<h3>Với người học</h3>\n<p>Khi đến Trường phải mặc trang phục lịch sự, phù hợp với môi trường học đường. Có ý thức xây dựng nét đẹp văn hóa giảng đường.</p>\n<table><tr><th>Đối tượng khác</th><th>Yêu cầu</th></tr><tr><td>Viên chức, người lao động</td><td>Khuyến khích trang phục công sở hoặc trang phục mang bản sắc văn hóa phù hợp: áo dài, vest, đồng phục theo quy định...</td></tr><tr><td>Khi dự hội nghị, lễ nghi, sự kiện quan trọng</td><td>Viên chức, người lao động phải mặc trang phục theo yêu cầu của Nhà trường.</td></tr><tr><td>Đối tác</td><td>Mặc lịch sự, phù hợp với nội dung, tính chất hoạt động tham gia tại Trường.</td></tr></table>\n<h3>Hình ảnh sinh viên HUE</h3>\n<ul><li>Văn minh</li><li>Năng động</li><li>Đúng chuẩn mực văn hóa</li></ul>\n<div class=\"box\"><strong>Nên làm</strong><br>Chọn trang phục hợp với buổi học và sự kiện của Trường.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Giữ hình ảnh sinh viên HUE cũng là giữ hình ảnh của Trường.</div>\n<div class=\"box\"><strong>Tránh</strong><br>Trang phục phản cảm, không hợp môi trường giáo dục.</div>", "<h1>Báo chí và mạng xã hội</h1>\n<p>Phần 1: Quy định chung · Điều 8</p>\n<ul><li><strong>Đăng tin chính xác</strong> Thông tin chia sẻ cần chính xác, tin cậy, không làm tổn hại lợi ích của Nhà nước và Nhà trường.</li><li><strong>Phát ngôn đúng mực</strong> Trung thực. Với báo chí, chấp hành quy chế phát ngôn và cung cấp thông tin của Trường.</li></ul>\n<table><tr><th>Trước khi làm việc này</th><th>Phải có</th></tr><tr><td>Đăng, cung cấp thông tin, tài liệu của cơ quan, đơn vị</td><td>Sự đồng ý bằng văn bản của người có thẩm quyền.</td></tr><tr><td>Dùng hình ảnh, thương hiệu của Trường cho mục đích cá nhân</td><td>Sự đồng ý của Hiệu trưởng.</td></tr></table>\n<h3>Không phát ngôn, đăng tải để</h3>\n<ul><li>Lôi kéo, xúi giục, kích động, tạo phe nhóm gây chia rẽ, mất đoàn kết nội bộ.</li><li>Xâm phạm quyền và lợi ích hợp pháp của cơ quan, tổ chức, cá nhân.</li><li>Gây phương hại đến an ninh, trật tự, lợi ích quốc gia, dân tộc.</li><li>Cổ súy thông tin sai trái, lệch lạc, vi phạm chủ trương, chính sách của Đảng, Nhà nước và của Trường.</li></ul>\n<div class=\"box\"><strong>Khuyến khích</strong><br>Dùng mạng xã hội để lan tỏa thông điệp đúng đắn, tích cực.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Kiểm tra nguồn tin trước khi chia sẻ.</div>\n<div class=\"box\"><strong>Tuyệt đối không</strong><br>Tiết lộ tài liệu của cơ quan, đơn vị khi chưa được phép.</div>", "<h1>Hoạt động xã hội</h1>\n<p>Phần 1: Quy định chung · Điều 9</p>\n<ul><li><strong>Tự nguyện, tự giác</strong> Tham gia hoạt động xã hội của Trường và của địa phương nơi cư trú.</li><li><strong>Lan tỏa điều đẹp</strong> Tích cực chia sẻ các giá trị nhân văn đến cộng đồng.</li></ul>\n<h3>Chia sẻ điều gì?</h3>\n<ul><li>Giá trị nhân văn</li><li>Việc làm tốt</li><li>Hình ảnh đẹp</li><li>Hành vi ứng xử văn hóa</li></ul>\n<table><tr><th>Không được</th><th>Cụ thể</th></tr><tr><td>Hoạt động trái pháp luật</td><td>Tổ chức hoặc tham gia; xâm phạm an ninh quốc gia, trật tự, an toàn xã hội.</td></tr><tr><td>Mê tín dị đoan</td><td>Thực hành hoặc ủng hộ hoạt động trái với truyền thống văn hóa dân tộc.</td></tr><tr><td>Cờ bạc, tệ nạn</td><td>Đánh bạc hoặc tham gia vào các tệ nạn xã hội.</td></tr><tr><td>Cho vay nặng lãi</td><td>Tham gia hoặc tổ chức cho vay nặng lãi.</td></tr><tr><td>Thuốc lá</td><td>Hút thuốc lá trong khuôn viên Nhà trường.</td></tr></table>\n<div class=\"box\"><strong>Nên làm</strong><br>Tham gia hoạt động của Trường và nơi mình đang ở.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Tinh thần chung là tự nguyện và tự giác.</div>\n<div class=\"box\"><strong>Tránh xa</strong><br>Cờ bạc, tệ nạn xã hội và cho vay nặng lãi.</div>", "<h1>Điện thoại, email, nền tảng số</h1>\n<p>Phần 1: Quy định chung · Điều 10</p>\n<ul><li><strong>An toàn thông tin</strong> Tuân thủ pháp luật về an toàn thông tin, an ninh mạng và bảo mật dữ liệu.</li><li><strong>Đúng mục đích</strong> Dùng hệ thống học tập, đào tạo, cổng thông tin, mạng xã hội đúng mục đích, đúng quyền hạn.</li></ul>\n<h3>Khi gọi điện thoại</h3>\n<ul><li>Giới thiệu rõ họ tên, đơn vị công tác. Xưng hô phù hợp, lịch sự.</li><li>Trao đổi ngắn gọn, rõ ràng, đúng nội dung, dùng ngôn ngữ chuẩn mực, dễ hiểu.</li><li>Không dùng điện thoại trong giờ học, cuộc họp, hội nghị, hoạt động chính thức khi không cần thiết.</li></ul>\n<table><tr><th>Email công vụ</th><th>Yêu cầu</th></tr><tr><td>Địa chỉ, mẫu</td><td>Dùng tên miền theo quy định và mẫu thống nhất do phòng Truyền thông và Tuyển sinh công bố.</td></tr><tr><td>Tiêu đề, nội dung</td><td>Tiêu đề rõ ràng. Nội dung mạch lạc, đầy đủ, chuẩn mực, tôn trọng người nhận.</td></tr><tr><td>Trả lời</td><td>Rõ ràng, đúng trọng tâm, đúng văn phong hành chính, công vụ và lịch sự.</td></tr><tr><td>Kết thúc</td><td>Nêu rõ danh tính, chức vụ, đơn vị công tác.</td></tr></table>\n<div class=\"box\"><strong>Nên làm</strong><br>Cất điện thoại khi vào giờ học nếu không cần dùng.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Không đăng nội dung trái quy định lên các hệ thống.</div>\n<div class=\"box\"><strong>Tuyệt đối không</strong><br>Dùng điện thoại cơ quan vào việc riêng; dùng phương tiện công vụ để quảng cáo, kinh doanh trái phép.</div>", "<h1>Sinh viên HUE 5 “tốt”</h1>\n<p>Phần 2: Áp dụng đối với người học · Điều 17</p>\n<ul><li><strong>Sống lành mạnh</strong> Quan tâm, chia sẻ và sẵn lòng giúp đỡ người khác.</li><li><strong>Tự hào là sinh viên HUE</strong> Lan tỏa giá trị tốt đẹp của cuộc sống với 5 đức tính tốt.</li></ul>\n<h3>Năm đức tính tốt</h3>\n<p>Đạo đức → Học tập → Thể lực → Tình nguyện → Hội nhập</p>\n<table><tr><th>Đức tính</th><th>Thể hiện qua</th></tr><tr><td>Đạo đức tốt</td><td>Rèn luyện phẩm chất, lối sống văn minh. Tôn trọng truyền thống văn hóa dân tộc và văn hóa Huế.</td></tr><tr><td>Học tập tốt</td><td>Nỗ lực trong nghiên cứu, chủ động tiếp thu kiến thức.</td></tr><tr><td>Thể lực tốt</td><td>Rèn luyện sức khỏe, thực hành lối sống lành mạnh.</td></tr><tr><td>Tình nguyện tốt</td><td>Nỗ lực cống hiến vì cộng đồng, tích cực tham gia hoạt động xã hội.</td></tr><tr><td>Hội nhập tốt</td><td>Chủ động trang bị kỹ năng mềm, ngoại ngữ. Xây dựng tư duy hội nhập về học thuật và nghề nghiệp.</td></tr></table>\n<div class=\"box\"><strong>Tự hỏi</strong><br>Trong 5 “tốt”, mình đang mạnh nhất ở điểm nào?</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Đạo đức – Học tập – Thể lực – Tình nguyện – Hội nhập.</div>\n<div class=\"box\"><strong>Tránh</strong><br>Chỉ lo học tập mà bỏ quên bốn điều còn lại.</div>", "<h1>Với thầy cô và giảng đường</h1>\n<p>Phần 2: Áp dụng đối với người học · Điều 18</p>\n<ul><li><strong>Tôn sư trọng đạo</strong> Kính trọng, lễ phép với viên chức, người lao động của Trường trong giao tiếp.</li><li><strong>Liêm chính học thuật</strong> Nghiêm túc thực hiện quy chế thi và liêm chính trong học thuật.</li></ul>\n<h3>Khi bày tỏ ý kiến, nguyện vọng</h3>\n<ul><li>Nghiêm túc</li><li>Thẳng thắn</li><li>Chân thành</li><li>Trung thực</li><li>Xây dựng</li></ul>\n<p>Áp dụng khi trao đổi với giảng viên, chuyên viên, nhân viên và các đơn vị trong Nhà trường.</p>\n<h3>Dũng cảm lên tiếng</h3>\n<ul><li>Đấu tranh, lên án hành vi vụ lợi, vi phạm phẩm chất đạo đức.</li><li>Lên án việc làm xấu đi mối quan hệ giữa cán bộ, giảng viên và sinh viên.</li></ul>\n<h3>Với bản thân và gia đình</h3>\n<p>Có ý thức tự giác và trách nhiệm.</p>\n<div class=\"box\"><strong>Nên làm</strong><br>Góp ý thẳng thắn, nhưng chân thành và có tính xây dựng.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Tôn trọng áp dụng với cả thầy cô, chuyên viên và nhân viên.</div>\n<div class=\"box\"><strong>Tuyệt đối không</strong><br>Gian lận trong thi cử dưới mọi hình thức.</div>", "<h1>Với bạn bè và xã hội</h1>\n<p>Phần 2: Áp dụng đối với người học · Điều 19</p>\n<ul><li><strong>Đoàn kết, giúp đỡ nhau</strong> Trong học tập, nghiên cứu và rèn luyện.</li><li><strong>Tôn trọng khác biệt</strong> Biết lắng nghe và tôn trọng sự khác biệt của nhau.</li></ul>\n<table><tr><th>Trong quan hệ</th><th>Cần giữ</th></tr><tr><td>Lời nói, hành vi, cử chỉ</td><td>Phải có văn hóa.</td></tr><tr><td>Quan hệ bạn bè</td><td>Bình đẳng, trong sáng.</td></tr><tr><td>Các mối quan hệ xã hội</td><td>Bình đẳng, trong sáng.</td></tr></table>\n<h3>Hình ảnh sinh viên HUE</h3>\n<ul><li>Sẻ chia</li><li>Đồng cảm</li><li>Dám dấn thân</li></ul>\n<h3>Dấn thân vì điều gì?</h3>\n<ul><li>Học tập</li><li>Sự nghiệp</li><li>Xây dựng cộng đồng</li></ul>\n<h3>Nhớ thêm từ Quy định chung</h3>\n<p>Không phân biệt đối xử về giới tính, vùng miền, dân tộc, tôn giáo, hoàn cảnh kinh tế hoặc đặc điểm cá nhân khác (Điều 5).</p>\n<div class=\"box\"><strong>Nên làm</strong><br>Lắng nghe bạn trước khi đưa ra ý kiến của mình.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Bình đẳng và trong sáng trong mọi mối quan hệ.</div>\n<div class=\"box\"><strong>Tránh</strong><br>Lời nói, cử chỉ thiếu văn hóa với bạn bè.</div>", "<h1>Nguyên tắc 5 “không”</h1>\n<p>Phần 2: Áp dụng đối với người học · Điều 20</p>\n<ul><li><strong>Áp dụng cho ai?</strong> Toàn thể người học của Trường.</li><li><strong>Mức độ thực hiện</strong> Là trách nhiệm, phải thực hiện nghiêm túc.</li></ul>\n<table><tr><th>5 “không”</th><th>Nội dung</th></tr><tr><td>1. Không vi phạm</td><td>Pháp luật, nội quy, quy chế của Nhà trường và các hành vi gây mất trật tự, an toàn xã hội.</td></tr><tr><td>2. Không gian lận</td><td>Trong học tập, thi cử và nghiên cứu khoa học.</td></tr><tr><td>3. Không chất cấm, tệ nạn</td><td>Không sử dụng, tàng trữ chất cấm. Không tham gia tệ nạn xã hội. Không dùng đồ uống có cồn và thuốc lá trong khuôn viên trường học.</td></tr><tr><td>4. Không thiếu văn hóa</td><td>Trong hành vi và lời nói.</td></tr><tr><td>5. Không xả rác, phá hoại</td><td>Không xả rác bừa bãi, gây ô nhiễm môi trường, làm hư hại tài sản của Nhà trường.</td></tr></table>\n<h3>Nhớ nhanh cả sổ tay</h3>\n<ul><li><strong>5 “xin”:</strong> Chào, phép, giúp đỡ, lỗi, cảm ơn</li><li><strong>5 “tốt”:</strong> Đạo đức, học tập, thể lực, tình nguyện, hội nhập</li><li><strong>5 “không”:</strong> Vi phạm, gian lận, chất cấm, thiếu văn hóa, xả rác</li></ul>\n<div class=\"box\"><strong>Nên làm</strong><br>Thuộc 5 “xin”, 5 “tốt”, 5 “không”.</div>\n<div class=\"box\"><strong>Ghi nhớ</strong><br>Rượu bia và thuốc lá đều bị cấm trong khuôn viên.</div>\n<div class=\"box\"><strong>Lưu ý</strong><br>Sổ tay là bản rút gọn. Khi cần áp dụng, xem toàn văn Quyết định 272.</div>"];
+let cur=0;
+const page=document.getElementById('page');
 function render(){
-  const {sp,w,h}=layout(); book.innerHTML='';
-  sp.forEach((p,idx)=>{
-    const d=document.createElement('div');
-    d.className='page '+(sp.length===1?'single':(idx===0?'left':'right'));
-    d.style.width=(w/sp.length)+'px';d.style.height=h+'px';
-    const im=document.createElement('img');im.src=src(p);im.alt='Trang '+(p+1);
-    d.appendChild(im);book.appendChild(d);
-  });
-  const label=sp.length===2?('Trang '+(sp[0]+1)+'–'+(sp[1]+1)+' / '+N):('Trang '+(sp[0]+1)+' / '+N);
-  document.getElementById('pg').textContent=label;
-  document.getElementById('slider').value=sp[0]+1;
-  document.getElementById('prev').disabled=sp[0]===0;
-  document.getElementById('next').disabled=sp[sp.length-1]>=N-1;
-  zoomed=false;panX=panY=0;book.style.transform='';
-  [sp[0]-2,sp[0]-1,sp[sp.length-1]+1,sp[sp.length-1]+2].forEach(i=>{if(i>=0&&i<N){const im=new Image();im.src=src(i)}});
-  document.querySelectorAll('#thumbs img').forEach((im,i)=>im.classList.toggle('cur',sp.includes(i)));
+  page.innerHTML=PAGES[cur]+'<div class="foot">Biên soạn theo Quyết định 272/QĐ-ĐHKT ngày 22/4/2026</div>';
+  page.scrollTop=0;
+  document.getElementById('pg').textContent='Trang '+(cur+1)+' / 14';
+  document.getElementById('slider').value=cur+1;
+  document.getElementById('prev').disabled=cur===0;
+  document.getElementById('next').disabled=cur===13;
 }
-function targetPage(d){
-  const sp=spreadOf(cur);
-  if(d>0){const n=sp[sp.length-1]+1;return n<N?n:null}
-  const p=sp[0]-1;return p>=0?(isMobile()?p:spreadOf(p)[0]):null;
-}
-function move(d){
-  if(animating)return;
-  const t=targetPage(d); if(t===null)return;
-  flipTo(t,d);
-}
-function goPage(i){
-  if(animating)return;
-  i=Math.max(0,Math.min(N-1,i));
-  const t=isMobile()?i:spreadOf(i)[0];
-  if(t===spreadOf(cur)[0])return;
-  flipTo(t,t>cur?1:-1);
-}
-function flipTo(t,d){
-  const oldSp=spreadOf(cur), newSp=spreadOf(t);
-  const {w,h}=layout();
-  // trang lật: đi tới = trang phải hiện tại, mặt sau = trang trái của spread mới
-  let front,back,side;
-  if(isMobile()){front=oldSp[0];back=t;side=d>0?'right':'left'}
-  else if(d>0){front=oldSp[oldSp.length-1];back=newSp[0];side='right'}
-  else{front=oldSp[0];back=newSp[newSp.length-1];side='left'}
-  cur=t; render();
-  const pw=w/newSp.length;
-  const flip=document.createElement('div');flip.id='flip';
-  flip.style.width=pw+'px';flip.style.height=h+'px';
-  if(newSp.length===1){flip.style.left='0'}
-  else flip.style.left=(side==='right'?pw:0)+'px';
-  flip.style.transformOrigin=side==='right'?'left center':'right center';
-  flip.innerHTML='<div class="face"><img src="'+src(front)+'"><div class="shade"></div></div>'+
-                 '<div class="face back"><img src="'+src(back)+'"><div class="shade"></div></div>';
-  book.appendChild(flip);flip.style.display='block';
-  animating=true;
-  const dur=isMobile()?480:720, t0=performance.now();
-  const shades=flip.querySelectorAll('.shade');
-  function step(now){
-    let k=Math.min(1,(now-t0)/dur);
-    const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
-    const ang=(side==='right'?-180:180)*e;
-    flip.style.transform='rotateY('+ang+'deg)';
-    const sh=Math.sin(e*Math.PI)*.38;
-    shades[0].style.background='rgba(0,0,0,'+sh+')';
-    shades[1].style.background='rgba(0,0,0,'+sh+')';
-    if(k<1)requestAnimationFrame(step);
-    else{flip.remove();animating=false}
-  }
-  requestAnimationFrame(step);
-}
-function applyZoom(){book.style.transition='transform .25s';book.style.transform=zoomed?('translate('+panX+'px,'+panY+'px) scale(1.9)'):'scale(1)'}
-function toggleZoom(){zoomed=!zoomed;panX=panY=0;applyZoom()}
-function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}
-function toggleThumbs(){
-  const t=document.getElementById('thumbs');
-  if(t.style.display==='block'){t.style.display='none';return}
-  if(!t.children.length){
-    for(let i=0;i<N;i++){const im=document.createElement('img');im.src=src(i);im.title='Trang '+(i+1);
-      im.onclick=()=>{goPage(i);t.style.display='none'};t.appendChild(im)}
-  }
-  t.style.display='block';render();
-}
-document.getElementById('slider').addEventListener('input',e=>goPage(e.target.value-1));
-// vuốt / chạm / kéo phóng to
-let dragX=null,dragY=null,lastTap=0;
-book.addEventListener('pointerdown',e=>{dragX=e.clientX;dragY=e.clientY});
-book.addEventListener('pointermove',e=>{
-  if(dragX===null||!zoomed)return;
-  book.style.transition='none';
-  book.style.transform='translate('+(panX+e.clientX-dragX)+'px,'+(panY+e.clientY-dragY)+'px) scale(1.9)';
-});
-book.addEventListener('pointerup',e=>{
-  if(dragX===null)return;
-  const dx=e.clientX-dragX,dy=e.clientY-dragY;dragX=null;
-  if(zoomed){panX+=dx;panY+=dy;applyZoom();return}
-  if(dx<-45)move(1);
-  else if(dx>45)move(-1);
-  else if(Math.abs(dx)<8&&Math.abs(dy)<8){
-    const now=Date.now();
-    if(now-lastTap<350){lastTap=0;toggleZoom();return}
-    lastTap=now;
-    const r=book.getBoundingClientRect();
-    if(e.clientX>r.left+r.width*.68)move(1);
-    else if(e.clientX<r.left+r.width*.32)move(-1);
-  }
-});
-addEventListener('resize',()=>{if(!animating)render()});
+function move(d){cur=Math.max(0,Math.min(13,cur+d));render()}
+document.getElementById('slider').addEventListener('input',e=>{cur=e.target.value-1;render()});
 addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+let tx=null;
+page.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+page.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(dx<-70)move(1);else if(dx>70)move(-1)},{passive:true});
 render();
 </script></body></html>
